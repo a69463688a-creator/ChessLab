@@ -1,0 +1,29 @@
+[workspace]
+resolver = "2"
+members = ["kibitz/crates/kibitz-core"]
+
+[workspace.package]
+edition = "2021"
+version = "0.1.2"
+rust-version = "1.82"
+
+[workspace.dependencies]
+cozy-chess = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+insta = { version = "1", features = ["json", "redactions"] }
+
+[package]
+name = "chesslab-plans"
+version = "0.1.0"
+publish = false
+edition = "2021"
+
+[dependencies]
+kibitz-core = { path = "kibitz/crates/kibitz-core" }
+serde_json = { workspace = true }
+
+[profile.release]
+strip = true
+opt-level = 2

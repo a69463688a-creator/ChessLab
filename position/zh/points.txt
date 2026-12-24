@@ -1,0 +1,78 @@
+# Side-specific strengths, weaknesses and tactical issues
+=19 const list=(xs:string[])=>xs.join("、")
+=36 return x?` ${sq} 的${ZP[x.type]}`:sq
+=157 const N=(side:Color)=>Z[side]
+=173 title:matCN(mw.text),
+175 车对轻子的优势在纵线打开、其他棋子减少后更容易发挥。${N(up)}适合开线并简化局面。
+177 ${N(up)}的子力优势明显。每兑掉一对子力，${N(down)}制造反击的机会就会减少。
+179 残局里多一个兵就可能决定胜负。设法制造通路兵，迫使${N(down)}付出子力去阻挡它。
+180 盘上的棋子越少，这份优势就越明显。${N(up)}宜兑子留兵。
+=188 title:matCN(mw.text,true),
+190 要尽快找到补偿，例如攻王、长将或制造通路兵。平稳简化通常对己方不利。
+191 需要通过活跃子力、发动进攻或夺回失兵取得补偿。尽量保留棋子，争取兑兵，避免进入有利于${N(up)}的简单局面。
+=203 const against=them.bishops.length?"一象一马":them.knights.length>=2?"双马":them.knights.length?"单马":"没有轻子的一方"
+209 双象优势
+211 双象对${against}。两只象可以远距离控制两种颜色的格子，线路越开阔，优势越容易发挥。
+212 双象对${against}。目前中心受阻，斜线还没打开。${N(c)}宜打开局面，${N(o)}宜保持封闭。
+222 王前的 ${files.join("、")} 线已打开。
+=229 const title={stuck:"王被困在中心",uncastled:"王尚未易位",thin:"王前兵掩护不足",attacked:"王正受到攻击"}[k.problem]
+232 已经失去易位权，双方的后仍在盘上。${fileText}王横在两车之间，也妨碍双车联通。
+234 ${N(o)}已易位，${N(c)}尚未易位。${fileText}在其他地方每花一手，王就要在容易开线的中心多停留一手。
+236 对方有 ${k.attackers.length} 个子力瞄准王区，包括${list(who)}。己方有 ${k.defenders.length} 个子力防守。${fileText}
+237 王前只剩 ${me.shelter.length} 个兵掩护。${fileText}${who.length?`对方的${list(who)}已瞄准王区。`:""}
+=244 title:k.problem==="stuck"||k.problem==="uncastled"?`${N(c)}的王还在中心`:`有机会进攻${N(c)}的王`,
+247 对方已失去易位权。争取打开一条中心纵线，必要时可考虑为此弃兵。
+249 ${N(c)}还需一两手才能易位。趁王仍在中心，争取打开纵线或取得子力优势。
+251 进攻方有 ${k.attackers.length} 个子力，防守方有 ${k.defenders.length} 个。可以计算王区附近的将军和吃子，判断弃子破坏王前掩护是否可行。
+252 王前的兵较少${files.length?`，${files.join("、")} 线也已打开`:""}。再调来一个进攻子，攻势可能就足够有力。
+268 王更活跃
+269 ${N(c)}的王比对方的王离中心近 ${theirs-mine} 格。在残局中，王能更快到达关键区域，形成局部子力优势。
+290 占据 ${sq} 前哨格的${ZP[f.p[sq]!.type]}
+291 有己方兵保护，对方也无法用兵将它赶走。${hits.length?`从这里还能攻击${list(hits.slice(0,3))}。`:deep?"它深入对方阵地，能切断对方子力之间的联系。":""}${traders.length?`${N(o)}可以尝试用${pieceAt(f,traders[0])}兑掉它。`:""}
+306 车侵入对方次底线
+307 ${sq} 的车${onRank?`从侧面攻击 ${onRank} 个兵`:"控制着整条横线"}${kingBehind?"，还把对方的王限制在底线":""}。若再调来一个重子，攻势会更强。
+319 开放的 ${fileLetter(file)} 线
+320 ${pieces.length>1?`${N(c)}的重子已在这条线上叠加`:`${pieceAt(f,pieces[0]).trim()}已占领这条线`}，对方没有重子与之抗衡。${f.openFiles.length===1?"这是唯一的开放线。":""}可从 ${entry} 侵入对方阵地。
+340 半开放的 ${fileLetter(file)} 线
+341 ${N(c)}在这条线上没有兵，${pieceAt(f,heavy[0])}正沿线瞄准${pieceAt(f,target.sq)}。${pawnGuarded?"目标仍有兵保护，可以继续增压。":"目标只能靠其他棋子保护。"}
+=350 if(pin && !engine?.decided){ const link=pin.marks.links?.[0]; const reason=pin.kind==="pin-absolute"?"身后是己方的王，不能离开牵制线。":link?`一旦移开，${pieceAt(f,link.from).trim()}就能吃掉后方${pieceAt(f,link.to)}。`:"移开这个棋子会暴露身后的子力。"
+=351 add({side:c,good:false,theme:"tactics",key:`pin-${pin.anchor}`,title:`${pin.anchor} 的${ZP[f.p[pin.anchor]!.type]}受到牵制`,text:reason,marks:pin.marks,weight:32,evidence:pin.evidence})
+=360 const colour=isLightSquare(sq)?"白":"黑"
+366 受限的 ${sq} 象
+367 ${N(c)}在 ${list(fixed)} 的兵固定在${colour}格上，挡住了这只同色格象。可以争取兑掉它，或把它调到兵链之外。
+378 好马对坏象
+379 ${N(c)}仅剩的轻子被自己的兵挡住。${N(o)}的马可以利用这只象无法控制的异色格。随着其他子力减少，这种差距会更明显。
+390 子力尚未出动
+391 ${list(me.home.map(s=>pieceAt(f,s))).trim()}还在原位，双车难以联通，${N(c)}在关键区域能投入的子力较少。
+404 出子领先
+405 ${N(c)}比对方多出动了 ${me.developed-them.developed} 个子力${kingLate?`，${N(o)}的王也尚未易位`:""}。出子优势是暂时的，宜趁对手尚未完成部署时打开线路。
+423 缺乏活动空间的 ${idle.sq} ${ZP[idle.piece.type]}
+425 它在棋盘边缘，只有 ${idle.safe.length} 个安全去处，目前也没有攻击目标。可以寻找回到中心的路线。
+426 它${idle.safe.length?`只有 ${idle.safe.length} 个安全去处`:"没有安全的去处"}，也没有攻击目标。${blockers.length?`${list(blockers.slice(0,3)).trim()}挡住了它的路线。`:""}优先设法让它参与战斗。
+447 ${fileLetter(file)} 线${x.isolated?"孤兵":"落后兵"}
+449 没有邻兵可以保护它，前方的 ${front} 容易成为对方的据点。目前它为${N(c)}带来空间和开放线，但随着子力减少，这个弱点会更突出。
+451 没有邻兵能保护它，又处在半开放线上，${N(o)}可集中双车施压。每调来一个守子，其他地方就少一个可用的棋子。
+452 它无法安全推进，也没有邻兵能靠近支援。在半开放线上，它容易成为固定目标。对方还可以利用前方的 ${front} 格。
+466 ${fileLetter(file)} 线叠兵
+467 同一条线上的两个兵不能互保，前兵还会挡住后兵。${isolated?"旁边没有邻兵，需要其他棋子防守。":""}它们仍能控制一些格子，弱点通常在残局中更突出。
+478 兵岛较多
+479 ${N(c)}有 ${me.islands} 个兵岛，${N(o)}有 ${them.islands} 个。每个兵岛根部的兵都需要其他棋子保护，兵岛越多，防守负担越重。
+=500 title:connected?"相连通路兵":x.protectedPassed?`有兵保护的 ${x.sq} 通路兵`:outside?`${x.sq} 的远方通路兵`:`${x.sq} 通路兵`,
+=501 text:`${N(o)}的兵无法阻止${connected?"它们":"它"}，只能用其他棋子封锁。${
+503 相连通路兵可以互相支援着推进，阻止它们往往需要付出子力。
+505 这个兵有其他兵保护，对方的王单独无法吃掉它，必须调动其他子力来阻挡。
+507 这个兵离王较远。对方一旦调子前来阻挡，${N(c)}就有机会在另一翼取得优势。
+508 距离升变还差 ${togo} 格。
+=509 }${x.blockader?`目前${pieceAt(f,x.blockader)}挡住了它。`:""}`,
+522 ${wingCN(wing)}多兵
+523 ${wingCN(wing)}有 ${me.wingPawns[wing]} 兵对 ${them.wingPawns[wing]} 兵。按正确顺序推进有机会制造通路兵。${far?`${N(o)}的王在另一翼，回防需要时间。`:""}
+543 ${usable.sq} 弱格
+544 ${N(o)}无法再用兵保护 ${usable.sq}。${pieceAt(f,usable.knight!).trim()}可以到达这里，一旦站稳，对方就得靠兑子来消除威胁。
+557 空间优势
+558 ${N(c)}的兵位置靠前，后方子力有更大的活动空间，在两翼之间转移也更快。盘上棋子越多，空间优势越明显，应尽量少兑子。
+566 空间受限
+567 ${N(o)}的棋子较多，可用的好格子却不够。可以通过兵的突破或交换一对轻子来缓解拥挤。
+586 ${pieceAt(f,x.anchor).trim()}${x.kind==="hanging"?"没有保护":"受到价值更低的棋子攻击"}
+589 轮到${N(o)}行棋，引擎首选就是吃掉它。要先算清这条变化。
+590 轮到${N(o)}行棋。除非另有战术牵制，否则这个棋子可能被吃掉。先处理眼前威胁。
+591 轮到${N(c)}行棋。先考虑移开棋子、增加保护，或制造更强的威胁。

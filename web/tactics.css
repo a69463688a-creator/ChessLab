@@ -1,0 +1,57 @@
+/* A small alert in the review flow, expanded only on request. */
+#senseSlot:empty{display:none}
+#senseSlot{flex:none;margin:3px 19px 9px}
+.senseAlert,.senseBody{--spark:#ffbe67;--tint:#382d20;--rim:#70502c}
+.senseAlert.brilliant,.senseBody.brilliant{--spark:#6ce2d4;--tint:#193331;--rim:#28635c}
+.senseAlert{display:flex;width:100%;gap:9px;justify-content:flex-start;min-height:43px;border:1px solid var(--rim);background:var(--tint);color:var(--spark);font-size:13px;padding:7px 11px;border-radius:10px}
+.senseAlert:hover:not(:disabled){background:color-mix(in srgb,var(--spark) 9%,var(--tint));border-color:var(--spark)}
+.senseAlert b{font-size:14px}
+.senseAlert span{color:var(--text)}
+.senseAlert small{margin-left:auto;color:var(--spark)}
+.senseAlert.concealed small{display:block;margin-left:auto;color:var(--spark);font-weight:650}
+.senseAlert.concealed>.icon{margin-left:-4px}
+.senseAlert>.icon{width:15px;margin-left:-5px}
+.senseSign{display:grid;place-items:center;width:25px;height:25px;color:var(--tint);background:var(--spark);border-radius:50%;font:bold italic 18px/1 Arial}
+.senseSign .icon{height:16px;width:16px}
+.senseWait{display:flex;align-items:center;gap:8px;padding:4px 2px;color:var(--muted);font-size:12px}
+.senseWait i{width:12px;height:12px;border:2px solid #ffffff21;border-top-color:var(--mint);border-radius:50%}
+@media (prefers-reduced-motion:no-preference){
+ .senseWait i{animation:checking 1s linear infinite}
+ .senseSign{animation:noticed .45s ease-out}
+ @keyframes checking{to{transform:rotate(360deg)}}
+ @keyframes noticed{0%{box-shadow:0 0 0 0 var(--spark)}to{box-shadow:0 0 0 10px transparent}}
+}
+.senseHeader{padding:17px 19px 10px;flex:none}
+.senseHeader .icon{color:var(--mint)}
+.senseBody{padding:4px 19px 16px}
+.senseMeta{margin:0 0 14px;gap:8px}
+.senseMeta small{margin-left:auto}
+.senseIntro{background:var(--tint);border:1px solid var(--rim);border-radius:12px;padding:14px 16px}
+.senseIntro strong{color:var(--spark);font:700 23px/1.35 'Segoe UI',sans-serif}
+.senseIntro .badge{font-size:22px}
+.senseIntro h3{margin-left:auto;color:var(--spark)}
+.senseIntro p{font-size:14px;line-height:1.7;margin-top:8px}
+.senseIntro .senseActual{border-top:1px solid var(--rim);padding-top:9px;font-size:13px;color:#d3dcdf}
+.senseLine{margin-top:18px}
+.senseLine .between{margin-bottom:9px}
+.senseSteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.senseMove{padding:7px 9px;justify-content:flex-start;gap:5px;background:#292d32;border:1px solid transparent;min-width:0;border-radius:7px;font-size:14px}
+.senseMove span{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.senseMove.attack b{color:var(--spark)}
+.senseMove:hover:not(:disabled){border-color:var(--rim);background:var(--tint)}
+.senseMove small{margin-left:auto;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.senseFooter{gap:5px;flex-wrap:wrap}
+@media(max-height:820px),(max-width:550px){
+ #senseSlot{margin:3px 12px 6px}
+ .senseAlert{min-height:36px;padding:5px 8px;gap:7px}
+ .senseHeader,.senseBody{padding-left:12px;padding-right:12px}
+ .senseIntro{padding:11px 12px}
+ .senseMove{padding:7px 5px;gap:4px}
+}
+@media(max-width:400px){
+ .senseAlert small{display:none}
+ .senseAlert>.icon{margin-left:auto}
+ .senseMove small{max-width:3em}
+ .senseIntro strong{font-size:19px}
+ .senseIntro h3{font-size:13px}
+}
